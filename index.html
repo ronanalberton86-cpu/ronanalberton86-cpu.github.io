@@ -13,15 +13,19 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#141311;--bg2:#1c1a17;--ink:#f4efe6;--mute:#b3aa9a;--sand:#c9a96e;--line:rgba(244,239,230,.14);--serif:'Fraunces',Georgia,serif;--sans:'Manrope',system-ui,sans-serif;color-scheme:dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141311;--bg2:#1c1a17;--ink:#f4efe6;--mute:#b3aa9a;--sand:#c9a96e;--line:rgba(244,239,230,.14)}}
+:root[data-theme="dark"]{--bg:#141311}
 *{box-sizing:border-box;margin:0}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
+html{scroll-behavior:smooth;scroll-padding-top:calc(72px + env(safe-area-inset-top,0px))}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 body{background:var(--bg);color:var(--ink);font:400 17px/1.7 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
 h1,h2,h3{font-family:var(--serif);font-weight:300;line-height:1.1;letter-spacing:-.01em}
 h2{font-size:clamp(2rem,6vw,3.6rem);max-width:18ch}
 p{color:var(--mute);max-width:62ch}
 a{color:inherit}
 :focus-visible{outline:2px solid var(--sand);outline-offset:3px}
-header{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:16px 5vw;background:linear-gradient(var(--bg),transparent);backdrop-filter:blur(6px)}
+header{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:16px 5vw;background:linear-gradient(var(--bg),transparent);backdrop-filter:blur(6px)}
 .logo{font-family:var(--serif);font-size:1.15rem;letter-spacing:.14em;text-decoration:none}
 nav{display:flex;gap:26px;font-size:.92rem}
 nav a{text-decoration:none;color:var(--mute)}
@@ -64,11 +68,105 @@ section{padding:clamp(72px,12vw,150px) 5vw}
 .who{list-style:none;padding:0;margin-top:44px;display:grid;gap:0;max-width:760px}
 .who li{padding:18px 0;border-top:1px solid var(--line);font-size:1.08rem}
 .who li:last-child{border-bottom:1px solid var(--line)}
+.video{aspect-ratio:16/9;border:1px dashed var(--line);display:grid;place-items:center;color:var(--mute);margin-top:56px;font-size:.95rem;text-align:center;padding:20px;background:var(--bg2)}
+.portrait{aspect-ratio:4/5;border:1px dashed var(--line);display:grid;place-items:center;text-align:center;padding:24px;color:var(--mute);font-size:.92rem;background:radial-gradient(80% 60% at 50% 20%,#4a4030,var(--bg2))}
 .join{text-align:left;background:radial-gradient(60% 80% at 90% 0%,#5a4a2c,transparent),var(--bg2)}
 .join p{margin:26px 0 36px}
 .social{display:flex;flex-wrap:wrap;gap:12px;margin-top:40px}
 .social a{padding:13px 24px;border:1px solid var(--line);border-radius:99px;text-decoration:none;transition:border-color .25s,color .25s}
 .social a:hover{border-color:var(--sand);color:var(--sand)}
-footer{padding:40px 5vw;border-top:1px solid var(--line);color:var(--mute);font-size:.88rem}
-.wa{position:fixed;right:18px;bottom:18px;z-index:25;background:#25d366;color:#0b2a16;border-radius:99px;padding:13px 20px;font-weight:600;text-decoration:none;box-shadow:0 6px 22px rgba(0,0,0,.45);font-size:.95rem}
-.hero>*{animation:in 1s bot
+footer{padding:40px 5vw calc(40px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);color:var(--mute);font-size:.88rem}
+.wa{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:25;background:#25d366;color:#0b2a16;border-radius:99px;padding:13px 20px;font-weight:600;text-decoration:none;box-shadow:0 6px 22px rgba(0,0,0,.45);font-size:.95rem}
+.hero>*{animation:in 1s both}
+.hero h1{animation-delay:.15s}.hero p{animation-delay:.3s}.hero .btns{animation-delay:.45s}
+@keyframes in{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header>
+<a class="logo" href="#inicio">RONAN ALBERTON</a>
+<nav><a href="#projeto">Projeto</a><a href="#encontrar">Conteúdo</a><a href="#como">Como funciona</a><a href="#apresentador">Ronan</a><a class="cta-s" href="#participe">Quero participar</a></nav>
+</header>
+
+<main>
+<section class="hero" id="inicio">
+<div class="slogan">Pessoas. Lugares. Histórias.</div>
+<h1>Histórias que merecem ser conhecidas.</h1>
+<p>Uma jornada por diferentes lugares, conhecendo pessoas, descobrindo experiências e contando histórias reais.</p>
+<div class="btns"><a class="btn p" href="#projeto">Conheça o projeto</a><a class="btn g" href="#participe">Quero participar</a></div>
+</section>
+
+<section id="projeto"><div class="wrap split">
+<h2>Mais do que conhecer lugares, descobrir histórias.</h2>
+<div>
+<p>O Ronan Alberton é um projeto independente de entrevistas e experiências presenciais que busca conhecer pessoas, lugares e histórias que merecem ser compartilhadas.</p>
+<p>A proposta é sair do convencional e ir até onde as histórias acontecem. Cada visita é uma oportunidade de conhecer uma trajetória, explorar um ambiente, descobrir um negócio e apresentar ao público aquilo que torna cada lugar especial.</p>
+<p>Do interior às cidades, de pequenas propriedades a grandes empreendimentos, o objetivo é valorizar pessoas e experiências reais.</p>
+<p style="margin-top:28px;font-family:var(--serif);font-style:italic;color:var(--sand);font-size:1.2rem">Cada lugar tem uma história. Cada pessoa tem algo para contar.</p>
+</div></div></section>
+
+<section class="alt" id="encontrar"><div class="wrap">
+<h2>O que você vai encontrar</h2>
+<div class="grid">
+<article class="tile t1"><h3>Universo rural</h3><p>Sítios, chácaras, fazendas, produtores, agroindústrias, propriedades familiares e histórias da vida no campo.</p></article>
+<article class="tile t2"><h3>Turismo e hospedagem</h3><p>Pousadas, hotéis, resorts, chalés, casas de praia e destinos especiais.</p></article>
+<article class="tile t3"><h3>Negócios e empreendedorismo</h3><p>Restaurantes, cafeterias, empreendimentos familiares, empresários e pessoas com histórias inspiradoras.</p></article>
+<article class="tile t4"><h3>Lugares e experiências</h3><p>Propriedades diferenciadas, arquitetura, natureza, lazer, gastronomia e experiências que merecem ser conhecidas.</p></article>
+</div>
+
+</div></section>
+
+<section id="como"><div class="wrap">
+<h2>A história acontece no lugar. É lá que vamos encontrá-la.</h2>
+<ol class="steps">
+<li>A gravação acontece presencialmente, no próprio local do convidado.</li>
+<li>Ronan conduz uma conversa natural e apresenta a história da pessoa e do empreendimento.</li>
+<li>O ambiente faz parte da experiência. Conforme o local, a gravação pode incluir caminhadas, apresentação dos espaços, atividades e experiências.</li>
+<li>O conteúdo é produzido para o YouTube e também gera vídeos curtos para as redes sociais.</li>
+</ol>
+<p class="note">Não é preciso preparar estúdio nem cenário especial.</p>
+</div></section>
+
+<section class="alt"><div class="wrap">
+<h2>Existem histórias interessantes em todos os lugares.</h2>
+<ul class="who">
+<li>Proprietários de sítios e chácaras</li>
+<li>Famílias e produtores rurais</li>
+<li>Proprietários de pousadas, hotéis e resorts</li>
+<li>Empresários do turismo e da gastronomia</li>
+<li>Proprietários de casas de praia e propriedades diferenciadas</li>
+<li>Empreendedores e pessoas com uma trajetória interessante para compartilhar</li>
+</ul>
+</div></section>
+
+<section class="join" id="participe"><div class="wrap">
+<h2>Sua história também pode fazer parte dessa jornada.</h2>
+<p>Estamos sempre em busca de novos lugares, pessoas e experiências para conhecer. Se você tem um negócio, uma propriedade, um empreendimento turístico ou uma história que merece ser compartilhada, será um prazer conhecer você.</p>
+<p style="margin:-10px 0 36px;color:var(--ink)">A participação nas gravações não possui custo para o convidado. A proposta é produzir conteúdo, compartilhar histórias e apresentar lugares interessantes ao público.</p>
+<a class="btn p wa-link" href="https://wa.me/message/6HGTUE5ZF44SC1">Quero conversar pelo WhatsApp</a>
+</div></section>
+
+<section id="apresentador"><div class="wrap">
+<div>
+<h2>Prazer, sou Ronan Alberton.</h2>
+<p style="margin-top:28px">Viajante, apresentador e idealizador do projeto. Movido pela curiosidade de conhecer lugares e pessoas, Ronan percorre diferentes destinos para descobrir histórias, conversar com quem faz acontecer e compartilhar experiências.</p>
+<p>Acredita que por trás de cada propriedade, empreendimento ou destino existe uma história que merece ser conhecida.</p>
+<p class="note">A proposta é simples: chegar, conhecer, conversar e contar.</p>
+</div></div></section>
+
+<section class="alt" id="contato"><div class="wrap">
+<h2>Vamos conversar?</h2>
+<div class="social">
+<a href="https://wa.me/message/6HGTUE5ZF44SC1">WhatsApp</a>
+<a href="https://www.instagram.com/ronan_alberton">Instagram</a>
+<a href="https://youtube.com/@SEUCANAL">YouTube</a>
+<a href="https://www.facebook.com/share/1EjiesN7cP/">Facebook</a>
+</div>
+</div></section>
+</main>
+
+<footer>© 2026 Ronan Alberton. Pessoas. Lugares. Histórias.</footer>
+<a class="wa" href="https://wa.me/message/6HGTUE5ZF44SC1" aria-label="Falar pelo WhatsApp">WhatsApp</a>
+</body>
+</html>
